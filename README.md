@@ -33,6 +33,7 @@ make status
 | Skill | Description |
 |-------|-------------|
 | `task-management` | Capture, mark, and migrate follow-up tasks between markdown notes and Daylite; log contacts; weekly review |
+| `conference-followup` | Turn conference notes into people, session summaries, a follow-up list, Daylite tasks and notes, and LinkedIn drafts |
 
 ## Daylite MCP
 
