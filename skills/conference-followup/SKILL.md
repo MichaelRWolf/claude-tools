@@ -85,7 +85,7 @@ Do not delete or unlink anything in Daylite. The tools cannot do it. If asked, s
 
 For each person in `people.md`:
 
-- Create a Daylite note titled `<event> notes`, scoped to that one person. Do not combine people into one note.
+- Create a Daylite note titled `{event} notes`, scoped to that one person. Do not combine people into one note.
 - Link the note to the person, the event (project or appointment), and the person's related organizations from the notes (`create-note`, then `link-daylite-records`).
 - Confirm the link set matches what was requested. Report any mismatch.
 
