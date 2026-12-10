@@ -34,6 +34,7 @@ make status
 |-------|-------------|
 | `task-management` | Capture, mark, and migrate follow-up tasks between markdown notes and Daylite; log contacts; weekly review |
 | `conference-followup` | Turn conference notes into people, session summaries, a follow-up list, Daylite tasks and notes, and LinkedIn drafts |
+| `kit-linkedin-message` | Loop per person: open their LinkedIn profile, take the sent message, and log it in Daylite as a "&lt;Name&gt; - LI message (KIT)" note linked to the KIT project |
 
 ## Daylite MCP
 
