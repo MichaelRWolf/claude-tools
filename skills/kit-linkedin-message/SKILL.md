@@ -1,6 +1,6 @@
 ---
 name: kit-linkedin-message
-description: Log a sent LinkedIn Keep-In-Touch (KIT) message in Daylite. Loops per person - prompts for name, opens their LinkedIn profile, prompts for the message text, creates a "<Name> - LI message (KIT)" note linked to the person object (the person record) and the KIT project. Use when the user says "KIT message", "log LI message", "keep in touch message", or starts a KIT loop.
+description: Log a sent LinkedIn Keep-In-Touch (KIT) message in Daylite. Loops per person - prompts for name, opens their LinkedIn profile, prompts for the message text, creates a "LI message to <Name>" note linked to the person object (the person record) and the KIT project. Use when the user says "KIT message", "log LI message", "keep in touch message", or starts a KIT loop.
 ---
 
 # KIT LinkedIn message logging
@@ -29,7 +29,7 @@ Daylite is the system of record for people, notes, and projects. Use only the Da
    - Open the URL in the external browser with `open "<url>"` in Bash.
 3. **Prompt** `📝 Text of the message you sent?`
 4. **Create the note.** Call `create-note` with:
-   - `title`: `<First> <Last> - LI message (KIT)`
+   - `title`: `LI message to <First> <Last>`
    - `details`: the message text, verbatim. Don't edit or reformat it.
    - Creates are not retry-safe. If a create call's result is lost, read back with `find-notes` before trying again.
 5. **Link the note to the person object.** Call `edit-person` with `id` = person ID and `noteIDsToAdd` = `[noteId]`. This adds the note to the person record, so it shows in the person's notes list. Both links are required.
@@ -49,7 +49,7 @@ Daylite is the system of record for people, notes, and projects. Use only the Da
 
 ## Hard rules
 
-- Note titles always use the form `<First> <Last> - LI message (KIT)`, with the name first.
+- Note titles always use the form `LI message to <First> <Last>`. No date and no "(KIT)": the date shows in the view, and the project already implies KIT.
 - Every note gets two links: the person object (`noteIDsToAdd` on the person) and project 10028 ("KIT"). Never skip either one.
 - "KIT" is a substring of several project names. Match the project name exactly, not by substring. Link only to project 10028 (name exactly "KIT"). Never link to:
   - "KIT 4X via LinkedIn - 2024-07" (77024), which is closed
