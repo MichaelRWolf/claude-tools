@@ -38,7 +38,7 @@ Extracts Florida State Parks day-use vehicle entry reservations from Payment Sum
 
 ## Domain language
 
-See `CONTEXT.md` for definitions of *command*, *skill*, *snippet*, and *intentional pin*.
+See `GLOSSARY.md` for definitions of *command*, *skill*, *snippet*, and *intentional pin*.
 
 ## Agent skills
 
@@ -52,4 +52,4 @@ Default canonical label strings -- no overrides. See `docs/agents/triage-labels.
 
 ### Domain docs
 
-Single-context -- `CONTEXT.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
+Single-context -- `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.

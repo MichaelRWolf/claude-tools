@@ -1,4 +1,4 @@
-# Context: claude-tools
+# Glossary: claude-tools
 
 Personal tooling repo for Claude Code — custom skills and slash commands installed via symlinks from `~/.claude/`.
 
