@@ -374,7 +374,7 @@ install-pre-commit-hooks target:     yes / no / n/a
 
 | Makefile | Target | Action                                                                |
 |----------|--------|-----------------------------------------------------------------------|
-| yes      | yes    | ✅ Proceed: Use `make install-pre-commit-hooks` as-is                               |
+| yes      | yes    | ✅ Proceed: Use `make install-pre-commit-hooks` as-is                 |
 | yes      | no     | ⚠️ Fail: Show proposed target; ask user to add it, then re-run skill  |
 | no       | n/a    | ⚠️ Fail: Show canonical Makefile template; ask user to create, re-run |
 
@@ -508,9 +508,9 @@ Snippets live in `snippets/` alongside this file. Each is a self-contained `repo
 
 **Opt-in snippets** (offered separately; never auto-selected; review `files:` scope before applying):
 
-| File        | Contents                                                                             | Scope                                                               |
-|-------------|--------------------------------------------------------------------------------------|---------------------------------------------------------------------|
-| `json.yaml` | `pretty-format-json` (`--autofix --sort-keys`) -- normalizes key order in JSON files | Set interactively via [JSON Scope Selection](#json-scope-selection) |
+| File        | Contents                                                                 | Scope                                                               |
+|-------------|--------------------------------------------------------------------------|---------------------------------------------------------------------|
+| `json.yaml` | `pretty-format-json` (`--autofix`) -- normalizes key order in JSON files | Set interactively via [JSON Scope Selection](#json-scope-selection) |
 
 To add a new category: create a new snippet file, no other changes needed.
 

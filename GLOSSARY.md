@@ -42,3 +42,9 @@ MCP Bundle: a `.mcpb` zip containing a `manifest.json`. Claude.app installs it a
 ### MCP registration
 
 The entry that tells a client how to launch a server. For claude(1) it lives in `~/.claude.json` and is written by `claude mcp add`. For Claude.app it is the installed MCPB extension.
+
+### JSON formatter
+
+Preferred: `pretty-format-json` from pre-commit-hooks. It sorts keys and indents by default, and the repo hook enforces it. Use `--no-sort-keys` only to keep the original order.
+
+Avoid: `python3 -m json.tool --sort-keys`. Do not use it to reformat repo JSON. It is a second sort tool with different flags, and it does not match the hook.

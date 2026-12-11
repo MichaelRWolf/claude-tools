@@ -12,19 +12,25 @@ repos:
     hooks:
       - id: markdown-table-formatter
         name: markdown-table-formatter (align columns)
-        entry: npx markdown-table-formatter
+        entry: npx markdown-table-formatter@2.1.0  # pinned: local hook, npx version fixed
         language: system
         types: [markdown]
+      - id: shellcheck-shell
+        name: shellcheck (shell files by type)
+        entry: shellcheck
+        language: system
+        types_or: [shell, bash, ksh]
+        args: [-x]
 
   - repo: https://github.com/igorshubovych/markdownlint-cli
-    rev: v0.49.0
+    rev: v0.50.1
     hooks:
       - id: markdownlint-fix
         # companion: .markdownlint.json must include "MD060": false
         # MD060 (table-column-style) conflicts with markdown-table-formatter output style
 
   - repo: https://github.com/sirosen/texthooks
-    rev: 0.7.1
+    rev: 1.0.0
     hooks:
       - id: fix-ligatures
         types: [markdown]
