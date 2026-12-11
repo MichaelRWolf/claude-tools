@@ -5,7 +5,7 @@ Personal Claude Code commands and tooling.
 ## Install
 
 ```bash
-make install
+make install-skills
 ```
 
 Symlinks all `commands/*.md` files into `~/.claude/commands/`, making them available as slash commands in Claude Code.
@@ -13,7 +13,7 @@ Symlinks all `commands/*.md` files into `~/.claude/commands/`, making them avail
 ## Uninstall
 
 ```bash
-make uninstall
+make uninstall-skills
 ```
 
 ## Status
@@ -54,5 +54,5 @@ Requirements: Daylite 2026.44 Direct or later (not the Mac App Store build), mac
 ## Adding a new command
 
 1. Create `commands/<name>.md` — the file content is the prompt Claude receives
-2. Run `make install` — symlink is created automatically
+2. Run `make install-skills` — symlink is created automatically
 3. Use `/name` in Claude Code

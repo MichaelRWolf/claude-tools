@@ -5,8 +5,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```bash
-make install    # symlink commands/ and skills/ into ~/.claude/
-make uninstall  # remove those symlinks
+make install-skills  # symlink commands/ and skills/ into ~/.claude/
+make uninstall-skills  # remove those symlinks
 make status     # show linked vs missing for each artifact
 ```
 
@@ -32,8 +32,8 @@ Extracts Florida State Parks day-use vehicle entry reservations from Payment Sum
 
 ## Adding new artifacts
 
-- **New command**: create `commands/<name>.md`, run `make install`
-- **New skill**: create `skills/<name>/SKILL.md` (with frontmatter), run `make install`
+- **New command**: create `commands/<name>.md`, run `make install-skills`
+- **New skill**: create `skills/<name>/SKILL.md` (with frontmatter), run `make install-skills`
 - **New snippet category**: add `skills/setup-pre-commit-hooks/snippets/<category>.yaml`
 
 ## Domain language

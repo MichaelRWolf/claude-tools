@@ -24,7 +24,7 @@ Assembles or verifies `.pre-commit-config.yaml` from snippets tracked to stable 
 
 **Key principle:** Snippets track the latest stable release for each hook. The skill offers to update pinned versions when behind stable, and notifies (at info level) when ahead of stable. Implicit git line-ending conversion (`text=auto`) silently corrupts binary files across platforms; this skill enforces explicit declarations: `* -text diff` to opt out of conversion, plus per-extension `binary` flags.
 
-**Hook installation:** Always via Makefile (`make setup-hooks` target). This validates that the Makefile and target exist and are correct. If Makefile is missing or target is not present, the skill fails fast and prompts you to create/fix it. Never uses `pre-commit install` directly.
+**Hook installation:** Always via Makefile (`make install-pre-commit-hooks` target). This validates that the Makefile and target exist and are correct. If Makefile is missing or target is not present, the skill fails fast and prompts you to create/fix it. Never uses `pre-commit install` directly.
 
 **Interactive requirement:** This skill requires active user feedback at each decision point. If communication with the user is not possible, the skill fails early rather than making assumptions.
 
@@ -204,7 +204,7 @@ Analyzing repo: <repo_path>
 ```
 
 1. Run [Makefile Check Procedure](#makefile-check-procedure) and show recap
-2. Prompt (explicit yes/no): run `make setup-hooks` (or `pre-commit install` if no Makefile)?
+2. Prompt (explicit yes/no): run `make install-pre-commit-hooks` (or `pre-commit install` if no Makefile)?
 3. If yes → run it
 4. Run [.gitattributes Check Procedure](#gitattributes-check-procedure) and show recap
 5. Prompt (explicit yes/no): apply any offered `.gitattributes` changes?
@@ -347,7 +347,7 @@ Analyzing repo: <repo_path>
 1. Run [Makefile Check Procedure](#makefile-check-procedure) and show recap
    - If Makefile or target missing: **fail fast**. Show what's needed; ask user to create/fix and re-run skill.
    - If present and target found: continue to step 2
-2. Prompt (explicit yes/no): run `make setup-hooks`?
+2. Prompt (explicit yes/no): run `make install-pre-commit-hooks`?
 3. If yes → run it; if no → ask why (user can still commit without hooks if they choose)
 4. Run [.gitattributes Check Procedure](#gitattributes-check-procedure) and show recap
 5. Prompt (explicit yes/no): apply any offered `.gitattributes` changes?
@@ -361,30 +361,30 @@ Do not chain steps silently. Confirm each before running.
 
 ## Makefile Check Procedure
 
-Check the repo for the `setup-hooks` target. Makefile with target is **required**; if missing or incomplete, fail fast and ask user to fix.
+Check the repo for the `install-pre-commit-hooks` target. Makefile with target is **required**; if missing or incomplete, fail fast and ask user to fix.
 
 **Recap (always show):**
 
 ```text
 Makefile present:       yes / no
-setup-hooks target:     yes / no / n/a
+install-pre-commit-hooks target:     yes / no / n/a
 ```
 
 **Then offer based on findings:**
 
 | Makefile | Target | Action                                                                |
 |----------|--------|-----------------------------------------------------------------------|
-| yes      | yes    | ✅ Proceed: Use `make setup-hooks` as-is                               |
+| yes      | yes    | ✅ Proceed: Use `make install-pre-commit-hooks` as-is                               |
 | yes      | no     | ⚠️ Fail: Show proposed target; ask user to add it, then re-run skill  |
 | no       | n/a    | ⚠️ Fail: Show canonical Makefile template; ask user to create, re-run |
 
 Never fall back to `pre-commit install` directly. Hook installation is always via Makefile.
 
-**Canonical `setup-hooks` target:**
+**Canonical `install-pre-commit-hooks` target:**
 
 ```makefile
-.PHONY: setup-hooks
-setup-hooks:
+.PHONY: install-pre-commit-hooks
+install-pre-commit-hooks:
     pre-commit install
 ```
 

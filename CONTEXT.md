@@ -21,13 +21,13 @@ A self-contained YAML file under `skills/setup-pre-commit-hooks/snippets/` repre
 
 ### Skill
 
-A directory under `skills/` containing a `SKILL.md` (with frontmatter) plus optional bundled assets (seed templates, snippets, scripts). Symlinked to `~/.claude/skills/` via `make install`. Invoked as `/skill-name` in Claude Code.
+A directory under `skills/` containing a `SKILL.md` (with frontmatter) plus optional bundled assets (seed templates, snippets, scripts). Symlinked to `~/.claude/skills/` via `make install-skills`. Invoked as `/skill-name` in Claude Code.
 
 Use a skill (not a command) when supporting files must travel with the instructions.
 
 ### Command
 
-A single `.md` file under `commands/`. Symlinked to `~/.claude/commands/` via `make install`. Invoked as `/command-name` in Claude Code.
+A single `.md` file under `commands/`. Symlinked to `~/.claude/commands/` via `make install-skills`. Invoked as `/command-name` in Claude Code.
 
 Use a command (not a skill) when the instructions are fully self-contained with no supporting files.
 
