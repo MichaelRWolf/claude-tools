@@ -15,7 +15,7 @@ repos:
         # MD060 (table-column-style) conflicts with markdown-table-formatter output style
 
   - repo: https://github.com/sirosen/texthooks
-    rev: 1.0.0
+    rev: 0.7.1  # pinned: 1.0.0 requires Python >=3.10; 0.7.1 supports >=3.8
     hooks:
       - id: fix-ligatures
         types: [markdown]
