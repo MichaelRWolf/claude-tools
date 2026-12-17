@@ -46,9 +46,14 @@ Creating a new artifact in a role with no existing artifact does not need approv
 
 ## Dry run
 
-A dry run is a run with no Daylite writes and no commit or push. It still writes every local artifact. Its event folder name must contain `dry_run`, and it must not overwrite an existing folder. Mark the run as a dry run in each artifact that has a status line, and on the progress page. Do not skip the artifact steps in a dry run.
+A dry run tests the whole flow without touching Daylite or git.
 
-In a dry run, Daylite lookups are read-only and still run. For each project, appointment, person and company the run would touch, report the Daylite ID if found, or "not found" if not. Show these in the report, not in the artifacts.
+- **Directory name:** the dry-run directory must contain `dry_run` in its name (for example `2026-12-17_dry_run_tpm_live`).
+- **Existing directory:** if the directory already exists, stop before any work. Say so, and suggest removing it. Do not write to it, and do not continue.
+- **Always write files:** create every local file (event notes, schedule, session files, speaker bios) in the new directory, as a real run would.
+- **Never overwrite:** never overwrite a file that already exists. If a target file exists, stop and report it.
+- **No Daylite writes, no commit, no push.**
+- Mark the run as a dry run in the event notes and on the progress page. Do not skip steps 2 to 4.
 
 ## Steps
 
